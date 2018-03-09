@@ -19,8 +19,9 @@ The source and destination file paths are saved inside of the config.yml. This m
 
 # Feature List
 
-* Extraction of **ZIP**, **RAR**, and **JAR** archives.
-* Compression of any file into the **ZIP** format.
+* Extraction of **ZIP**, **RAR**, and **JAR**, **PACK**, and **XZ** archives.
+* Compression of any file or directory into the **ZIP** format.
+* Compression of any **JAR** file to the **PACK** format, and any single file to the **XZ** format.
 * Queueable operations if you have many extractions/compressions to perform.
 * Configurable [Thread Pool Executor][thread_pools] allowing you to set a maximum queue size and maximum number of threads to run at once. Incase of an emergency the Thread Pool can be shutdown at anytime.
 * Option to be warned if an extraction/compression would result in files being overriden.
@@ -39,7 +40,7 @@ Command | Description | Required Permission
 **/ze help [cmd]** | View the command list or more information on a specific command. To view more information on a command replace [cmd] with the name of said command. | `zipextractor.admin.use`
 **/ze extract** | Begin an extraction process. The source file will be extracted *into* the destination directory. | `zipextractor.admin.extract`
 **/ze extract view [page]** | If a process was halted because it could result in overriden files, you may use this command to view exactly which files would be overriden. The files are listed as relative paths with respect to the destination directory. | `zipextractor.admin.extract`
-**/ze compress** | Begin a compression process. The source file/directory will be compressed to the destination path as a zip archive. | `zipextractor.admin.compress`
+**/ze compress** | Begin a compression process. The source file/directory will be compressed to the destination path. The compression type depends on the extension of the destination. If you use `.zip`, it will be compressed to `.zip`. | `zipextractor.admin.compress`
 **/ze src [-absolute]** | View the currently defined source path. If you pass the `-absolute` parameter the path will be an absolute path as defined by the File System. | `zipextractor.admin.src`
 **/ze dest [-absolute]** | View the currently defined destination path. If you pass the `-absolute` parameter the path will be an absolute path as defined by the File System. | `zipextractor.admin.dest`
 **/ze setsrc <path>** | Define the source file path. This can be either a *relative* or *absolute* path. | `zipextractor.admin.setsrc`
@@ -59,11 +60,32 @@ Command | Description | Required Permission
 - The destination path must point to a directory.
 - If the configuration option `warn_on_conflics` is enabled, a scan will be performed before begining the extraction process. If it's determined that one or more files would be overriden by the extraction, the process will be halted and the user will be given options. In order to view eactly which files would be overriden, the command **/ze extract view [page]** can be run. To proceed with the extraction anyway, run the command **/ze extract -override**. Note, in order to override you will need an additional permission, namely `zipextractor.admin.override.extract`.
 
+Example Usage:
+
+I have a rar file I want to extract. The path to the rar file is `C:\MyServer\MyWorld.rar`. I want to extract the contents into `C:\MyServer\MyWorld`.
+
+1. /ze setsrc MyWorld.rar
+2. /ze setdest MyWorld
+3. /ze extract
+
+*You set the source file to the rar you wish to extract. You set the destination to a folder called MyWorld. The contents of the rar will be **extracted into** this folder.*
+
 **/ZipExtractor Compress**
 
 - The source path must point to a file or directory.
-- The destination path must point to a zip file. This zip file will be created once the compression is complete. If the path does not point to a zip file, the .zip extension will be appended destination.
+- The destination path must point to a supported archive type. The archived file will be created once the compression is complete. If the destination path does not point to a supported archive type, the operation will be cancelled.
 - If the configuration option `warn_on_conflics` is enabled, the plugin will check to see if the destination file already exists. If it does, the process will be halted. In order to view the currently set destination file, you can check **/ze dest [-absolute]**. To proceed with the compression anyway, run the command **/ze compress -override**. Note, in order to override you will need an additional permission, namely `zipextractor.admin.override.compress`.
+
+Example Usage:
+
+I want to zip a world folder so that I can download it over FTP. The path to the world is `C:\MyServer\AwesomeWorld`. I want it to be zipped to `C:\MyServer\AwesomeWorld.zip`.
+
+1. /ze setsrc AwesomeWorld
+2. /ze setdest AwesomeWorld.zip
+3. /ze compress
+
+*You set the source folder to the location of your world. You then set the destination file. Since you ended the path in .zip, the plugin will compress the directory to a zip archive.*
+
 
 **/ZipExtractor src** and **/ZipExtractor dest**
 

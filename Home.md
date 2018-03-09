@@ -42,6 +42,13 @@ Archive Type | Can be Extracted | Files which can be compressed to this format
 `PACK` | ✓ | `JAR` files only
 `XZ` | ✓ | **Any** non-directory file
 
+### Notes on Working With Archives
+
+- If you wish to compress a file to the **XZ** format, you should set your destination file to have the same extensions as the source, just with `.xz` appended. For example. If I want to compress `MyFile.jar` to **XZ**, I could have the destination set as `MyFileArchive.jar.xz`.
+- Only **JAR** files can be compressed to the **PACK** format. When compressing, keep the `.jar` extension in the destination file. For example, source = `MyJar.jar`, destination = `MyJar.jar.pack`.
+
+*For most users, **ZIP** compressions and extractions will be most common. These other formats are primarily supported for developers and administrators.*
+
 ***
 
 # Commands

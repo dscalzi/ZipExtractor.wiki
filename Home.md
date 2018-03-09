@@ -2,6 +2,7 @@
 
 ## Contents
 * [Feature List](#feature-list)
+* [Supported Archive Types](#supported-archive-types)
 * [Commands](#commands)
     * [Additional Command Information](#additional-command-information)
 * [Permissions](#permissions)
@@ -28,6 +29,18 @@ The source and destination file paths are saved inside of the config.yml. This m
     * If enabled, users will require an additional permission in order to proceed with the process.
     * For extractions, you can view every file which would be overriden prior to proceeding with the process.
 * Metrics by [bStats][bStats]
+
+***
+
+# Supported Archive Types
+
+Archive Type | Can be Extracted | Files which can be compressed to this format
+:-------- | :--------------- | :---------------------------
+`ZIP` | ✓ | **Any** file or directory
+`RAR` | ✓ | ✗
+`JAR` | ✓ | ✗
+`PACK` | ✓ | `JAR` files only
+`XZ` | ✓ | **Any** non-directory file
 
 ***
 
@@ -91,12 +104,12 @@ Command | Description | Required Permission
 
 These commands will return the source/destination paths *exactly* as they are defined in the configuration file. If you have defined a relative path and would like to see the absolute path it resolves to, run the command with the `-absolute` argument.
 
-Example:
-
-- Defined path: `plugins/ZipExtractor/MyArchive.zip`
-- Output from..
-    + **/ZipExtractor src**: `plugins/ZipExtractor/MyArchive.zip`
-    + **/ZipExtractor src -absolute** *(Windows)*: `C:\Users\Name\MyServer\plugins\ZipExtractor\MyArchive.zip`
+> Example:
+>
+> - Defined path: `plugins/ZipExtractor/MyArchive.zip`
+> - Output from..
+>     + **/ZipExtractor src**: `plugins/ZipExtractor/MyArchive.zip`
+>     + **/ZipExtractor src -absolute** *(Windows)*: `C:\Users\Name\MyServer\plugins\ZipExtractor\MyArchive.zip`
 
 **/ZipExtractor setsrc** and **/ZipExtractor setdest**
 

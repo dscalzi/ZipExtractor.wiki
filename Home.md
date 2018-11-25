@@ -12,7 +12,7 @@
 
 ***
 
-ZipExtractor is an administrative utility plugin allowing the compression/extraction of archived files through minecraft command. This plugin is extremely useful for dealing with archives over FTP, which does not provide support for neither compression nor extraction. While using this plugin please note that **there is no undo button**. Overridden files **cannot** be recovered.
+ZipExtractor is an administrative utility plugin allowing the compression/extraction of archived files through minecraft command. This plugin is extremely useful for dealing with archives over FTP, which does not provide support for neither compression nor extraction. While many safeguards are in place, please note that **there is no undo button**. Overridden files **cannot** be recovered.
 
 The source and destination file paths are saved inside of the config.yml. This means that only one can be set at a time. If you edit these values directly in the config.yml you must reload the plugin for the new values to take effect.
 
@@ -126,9 +126,12 @@ These commands can accept both relative and absolute paths. The relative path st
 
 # Permissions
 
+On sponge, wildcard permissions do not exist. Omit the `.*` to get the same functionality.
+
 Permission | Description | Default
 :--------- | :--------- | :-----
-`zipextractor.admin.*` | Access to all ZipExtractor commands. | OP
+`zipextractor.*` | Full access to ZipExtractor. | OP
+`zipextractor.admin.*` | Access to administrator commands. | OP
 `zipextractor.admin.use` | Allows usage of /ZipExtractor | OP
 `zipextractor.admin.extract` | Allows usage of /ZipExtractor extract | OP
 `zipextractor.admin.compress` | Allows usage of /ZipExtractor compress | OP
@@ -138,46 +141,52 @@ Permission | Description | Default
 `zipextractor.admin.dest` | Allows usage of /ZipExtractor dest | OP
 `zipextractor.admin.setsrc` | Allows usage of /ZipExtractor setsrc | OP
 `zipextractor.admin.setdest` | Allows usage of /ZipExtractor setdest | OP
-`zipextractor.harmless.status` | Allow usage of /ZipExtractor status | OP
 `zipextractor.admin.plugindir` | Allows usage of /ZipExtractor plugindir | OP
 `zipextractor.admin.terminate` | Allows usage of /ZipExtractor terminate | OP
 `zipextractor.admin.forceterminate` | Allows usage of /ZipExtractor forceterminate | OP
 `zipextractor.admin.reload` | Allows usage of /ZipExtractor reload | OP
+`zipextractor.harmless.*` | Access to harmless commands. | OP
+`zipextractor.harmless.status` | Allow usage of /ZipExtractor status | OP
 `zipextractor.harmless.notify` | User will be notified if the plugin broadcasts a message. | OP
 
 ### Permission Tree
 
-zipextractor.admin.*
+zipextractor.*
 >
-> zipextractor.admin.use
+> zipextractor.admin.*
+> >
+> > zipextractor.admin.use
+> >
+> > zipextractor.admin.extract
+> >
+> > zipextractor.admin.compress
+> >
+> > zipextractor.admin.override.extract
+> >
+> > zipextractor.admin.override.compress
+> >
+> > zipextractor.admin.src
+> >
+> > zipextractor.admin.dest
+> >
+> > zipextractor.admin.setsrc
+> >
+> > zipextractor.admin.setdest
+> >
+> > zipextractor.admin.plugindir
+> > 
+> > zipextractor.admin.terminate
+> >
+> > zipextractor.admin.forceterminate
+> >
+> > zipextractor.admin.reload
+> >
 >
-> zipextractor.admin.extract
+> zipextractor.harmless.*
 >
-> zipextractor.admin.compress
->
-> zipextractor.admin.override.extract
->
-> zipextractor.admin.override.compress
->
-> zipextractor.admin.src
->
-> zipextractor.admin.dest
->
-> zipextractor.admin.setsrc
->
-> zipextractor.admin.setdest
->
-> zipextractor.harmless.status
->
-> zipextractor.admin.plugindir
->
-> zipextractor.admin.terminate
->
-> zipextractor.admin.forceterminate
->
-> zipextractor.admin.reload
->
-> zipextractor.harmless.notify
+> > zipextractor.harmless.status
+> >
+> > zipextractor.harmless.notify
 
 ***
 

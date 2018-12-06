@@ -125,9 +125,13 @@ These commands can accept both relative and absolute paths. The relative path st
 You can use tab completion to complete path arguments. (Screenshot Below)
 
 > Notes on Tab Completion
-> #### Console vs In-Game on Bukkit
+> #### Console vs In-Game
 > 
-> Tab completions work perfectly from the console, however there are some pitfalls using them ingame on Bukkit servers. If > the path contains a space, it will incorrectly complete the value if you continue to tab through.
+> Tab completions work perfectly if the path you are tabbing does not include spaces. If the path does include a space, you will need to break the tabbing operation (by adding an extra character) and then resume it (remove the character and tab again).
+>
+> On Bukkit, spaces are not a problem in the console.
+>
+> On Sponge, spaces are escaped in the console. You need to remove the escape characters.
 > 
 > Ex.
 > You are trying to get to `./plugins/MyPlugin/target.zip`. There is another folder called `My Folder` in the plugins directory. You take the following steps.
@@ -135,13 +139,13 @@ You can use tab completion to complete path arguments. (Screenshot Below)
 > * The value `/ze setsrc ./plugins/` is autofilled.
 > * Continue; `/ze setsrc ./plugins/My` and hit tab.
 > * The value `/ze setsrc ./plugins/My Folder` is autofilled.
->   * If you continue to hit tab in an attempt to have it switch to `MyPlugin`, undefined behavior will occur.
+>   * If you continue to hit tab in an attempt to have it switch to `MyPlugin`, the autocompletion will fail. This will confuse minecraft, because a space means that we are now in another argument. It will only update whatever is after the space. For example, the value `/ze setsrc ./plugins/My ./plugins/MyPlugins` would be autofilled. This is clearly not correct.
 >   * You would need to manually change it to `/ze setsrc ./plugins/MyP` and then hit tab to get the desired result.
->   * **Note** If your target file was at `./plugins/My Folder/target.zip`, you could simply type a trailing **/** and hit tab. **This would work.**
+>   * **Note** If your target file was at `./plugins/My Folder/target.zip`, you could simply type a **/** and hit tab. **This would work.**
 > 
 > #### Sponge
 > 
-> On sponge, a space is added after you finish a single tab completion. Simply remove the space and tab again to keep going.
+> Additionally on Sponge, a space is added after you finish a single tab completion. Simply remove the space and tab again to keep going.
 > 
 > #### Disabling
 > 

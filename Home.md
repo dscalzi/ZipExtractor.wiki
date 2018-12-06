@@ -122,6 +122,32 @@ These commands will return the source/destination paths *exactly* as they are de
 
 These commands can accept both relative and absolute paths. The relative path starts at your server directory. Therefore if you define a path as `plugins` it will resolve to `C:\An\Example\Path\To\MyServer\plugins`.
 
+You can use tab completion to complete path arguments. (Screenshot Below)
+
+> Notes on Tab Completion
+> #### Console vs In-Game on Bukkit
+> 
+> Tab completions work perfectly from the console, however there are some pitfalls using them ingame on Bukkit servers. If > the path contains a space, it will incorrectly complete the value if you continue to tab through.
+> 
+> Ex.
+> You are trying to get to `./plugins/MyPlugin/target.zip`. There is another folder called `My Folder` in the plugins directory. You take the following steps.
+> * Type `/ze setsrc ./pl` and then hit tab.
+> * The value `/ze setsrc ./plugins/` is autofilled.
+> * Continue; `/ze setsrc ./plugins/My` and hit tab.
+> * The value `/ze setsrc ./plugins/My Folder` is autofilled.
+>   * If you continue to hit tab in an attempt to have it switch to `MyPlugin`, undefined behavior will occur.
+>   * You would need to manually change it to `/ze setsrc ./plugins/MyP` and then hit tab to get the desired result.
+>   * **Note** If your target file was at `./plugins/My Folder/target.zip`, you could simply type a trailing **/** and hit tab. **This would work.**
+> 
+> #### Sponge
+> 
+> On sponge, a space is added after you finish a single tab completion. Simply remove the space and tab again to keep going.
+> 
+> #### Disabling
+> 
+> Tab completion can be disabled with the configuration value `general_settings.tab_complete_files`.
+> 
+
 ***
 
 # Permissions
@@ -242,6 +268,11 @@ general_settings:
   # warning and proceed anyway.
   warn_on_conflicts: true
   
+  # Specify whether or not users can use tab
+  # completion to specify paths to the setsrc
+  # and setdest commands.
+  tab_complete_files: true
+  
   # Specify whether or not the plugin should wait
   # for outstanding tasks to be completed before 
   # the server shuts down. If false, any outstanding
@@ -286,23 +317,27 @@ general_settings:
 
 # Screenshots
 
-![Command List](http://i.imgur.com/uttD7XD.png)
+![Command List](https://i.imgur.com/uttD7XD.png)
 *Command List*
 
-![Setting Source](http://i.imgur.com/FMlmRC5.png)
+![Setting Source](https://i.imgur.com/FMlmRC5.png)
 *Setting Source*
 
-![Setting Destination](http://i.imgur.com/s1Oo123.png)
+![Setting Destination](https://i.imgur.com/s1Oo123.png)
 *Setting Destination*
 
-![Begining Extraction](http://i.imgur.com/gDUoEEt.png)
+![Begining Extraction](https://i.imgur.com/gDUoEEt.png)
 *Begining Extraction*
 
-![Extraction with Warning](http://i.imgur.com/RAhyJ2f.png)
+![Extraction with Warning](https://i.imgur.com/RAhyJ2f.png)
 *Extraction halted when conflicts are detected*
 
-![Console Output](http://i.imgur.com/p1c9CVp.png)
+![Console Output](https://i.imgur.com/p1c9CVp.png)
 *Console Output*
 
+![File tab completion on Bukkit](https://i.imgur.com/Ci7acbl.gif)
+*File tab completion on Bukkit*
+
 [thread_pools]: http://tutorials.jenkov.com/java-util-concurrent/threadpoolexecutor.html "Thread Pool Information"
-[bStats]: https://bstats.org/plugin/bukkit/ZipExtractor "bStats page"
+[bStats (Bukkit)]: https://bstats.org/plugin/bukkit/ZipExtractor "bStats page (Bukkit)"
+[bStats (Sponge)]: https://bstats.org/plugin/sponge/ZipExtractor "bStats page (Sponge)"

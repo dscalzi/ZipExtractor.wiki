@@ -28,6 +28,8 @@ The source and destination file paths are saved inside of the config.yml. This m
 * Option to be warned if an extraction/compression would result in files being overriden.
     * If enabled, users will require an additional permission in order to proceed with the process.
     * For extractions, you can view every file which would be overriden prior to proceeding with the process.
+* Tab completion for file paths, similar to the command line (configurable).
+* Pipe multiple extractions/compressions with a single command. (Ex. Extract Test.jar.pack.xz to Test.jar).
 * Metrics by [bStats][bStats]
 
 ***

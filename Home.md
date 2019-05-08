@@ -61,8 +61,8 @@ Command | Description | Required Permission
 **/ze extract** | Begin an extraction process. The source file will be extracted *into* the destination directory. | `zipextractor.admin.extract`
 **/ze extract view [page]** | If a process was halted because it could result in overriden files, you may use this command to view exactly which files would be overriden. The files are listed as relative paths with respect to the destination directory. | `zipextractor.admin.extract`
 **/ze compress** | Begin a compression process. The source file/directory will be compressed to the destination path. The compression type depends on the extension of the destination. If you use `.zip`, it will be compressed to `zip` archive. | `zipextractor.admin.compress`
-**/ze src [-absolute]** | View the currently defined source path. If you pass the `-absolute` parameter the path will be an absolute path as defined by the File System. | `zipextractor.admin.src`
-**/ze dest [-absolute]** | View the currently defined destination path. If you pass the `-absolute` parameter the path will be an absolute path as defined by the File System. | `zipextractor.admin.dest`
+**/ze src [--absolute]** | View the currently defined source path. If you pass the `--absolute` parameter the path will be an absolute path as defined by the File System. | `zipextractor.admin.src`
+**/ze dest [--absolute]** | View the currently defined destination path. If you pass the `--absolute` parameter the path will be an absolute path as defined by the File System. | `zipextractor.admin.dest`
 **/ze setsrc <path>** | Define the source file path. This can be either a *relative* or *absolute* path. | `zipextractor.admin.setsrc`
 **/ze setdest <path>** | Define the destination file path. This can be either a *relative* or *absolute* path. | `zipextractor.admin.setdest`
 **/ze status** | This command will display the status of the executor service. If the service has not been terminated, the number of active and queued processes will be displayed. | `zipextractor.harmless.status`
@@ -78,7 +78,7 @@ Command | Description | Required Permission
 
 - The source path must point to a supported archive file.
 - The destination path must point to a directory.
-- If the configuration option `warn_on_conflics` is enabled, a scan will be performed before begining the extraction process. If it's determined that one or more files would be overriden by the extraction, the process will be halted and the user will be given options. In order to view eactly which files would be overriden, the command **/ze extract view [page]** can be run. To proceed with the extraction anyway, run the command **/ze extract -override**. Note, in order to override you will need an additional permission, namely `zipextractor.admin.override.extract`.
+- If the configuration option `warn_on_conflics` is enabled, a scan will be performed before begining the extraction process. If it's determined that one or more files would be overriden by the extraction, the process will be halted and the user will be given options. In order to view eactly which files would be overriden, the command **/ze extract view [page]** can be run. To proceed with the extraction anyway, run the command **/ze extract --override**. Note, in order to override you will need an additional permission, namely `zipextractor.admin.override.extract`.
 
 > Example Usage:
 >
@@ -94,7 +94,7 @@ Command | Description | Required Permission
 
 - The source path must point to a file or directory.
 - The destination path must point to a supported archive type. The archived file will be created once the compression is complete. If the destination path does not point to a supported archive type, the operation will be cancelled.
-- If the configuration option `warn_on_conflics` is enabled, the plugin will check to see if the destination file already exists. If it does, the process will be halted. In order to view the currently set destination file, you can check **/ze dest [-absolute]**. To proceed with the compression anyway, run the command **/ze compress -override**. Note, in order to override you will need an additional permission, namely `zipextractor.admin.override.compress`.
+- If the configuration option `warn_on_conflics` is enabled, the plugin will check to see if the destination file already exists. If it does, the process will be halted. In order to view the currently set destination file, you can check **/ze dest [--absolute]**. To proceed with the compression anyway, run the command **/ze compress --override**. Note, in order to override you will need an additional permission, namely `zipextractor.admin.override.compress`.
 
 > Example Usage:
 >
@@ -109,14 +109,14 @@ Command | Description | Required Permission
 
 **/ZipExtractor src** and **/ZipExtractor dest**
 
-These commands will return the source/destination paths *exactly* as they are defined in the configuration file. If you have defined a relative path and would like to see the absolute path it resolves to, run the command with the `-absolute` argument.
+These commands will return the source/destination paths *exactly* as they are defined in the configuration file. If you have defined a relative path and would like to see the absolute path it resolves to, run the command with the `--absolute` argument.
 
 > Example:
 >
 > - Defined path: `plugins/ZipExtractor/MyArchive.zip`
 > - Output from..
 >     + **/ZipExtractor src**: `plugins/ZipExtractor/MyArchive.zip`
->     + **/ZipExtractor src -absolute** *(Windows)*: `C:\Users\Name\MyServer\plugins\ZipExtractor\MyArchive.zip`
+>     + **/ZipExtractor src --absolute** *(Windows)*: `C:\Users\Name\MyServer\plugins\ZipExtractor\MyArchive.zip`
 
 **/ZipExtractor setsrc** and **/ZipExtractor setdest**
 
@@ -165,8 +165,8 @@ Permission | Description | Default
 `zipextractor.admin.use` | Allows usage of /ZipExtractor | OP
 `zipextractor.admin.extract` | Allows usage of /ZipExtractor extract | OP
 `zipextractor.admin.compress` | Allows usage of /ZipExtractor compress | OP
-`zipextractor.admin.override.extract` | If `warn_on_conflicts` is enabled, allows usage of /ZipExtractor extract -override | OP
-`zipextractor.admin.override.compress` | If `warn_on_conflicts` is enabled, allows usage of /ZipExtractor compress -override | OP
+`zipextractor.admin.override.extract` | If `warn_on_conflicts` is enabled, allows usage of /ZipExtractor extract --override | OP
+`zipextractor.admin.override.compress` | If `warn_on_conflicts` is enabled, allows usage of /ZipExtractor compress --override | OP
 `zipextractor.admin.src` | Allows usage of /ZipExtractor src | OP
 `zipextractor.admin.dest` | Allows usage of /ZipExtractor dest | OP
 `zipextractor.admin.setsrc` | Allows usage of /ZipExtractor setsrc | OP

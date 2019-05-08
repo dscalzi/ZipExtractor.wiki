@@ -20,9 +20,9 @@ The source and destination file paths are saved inside of the config.yml. This m
 
 # Feature List
 
-* Extraction of **ZIP**, **RAR**, and **JAR**, **PACK**, and **XZ** archives.
+* Extraction of **ZIP**, **RAR**, and **JAR**, **PACK**, **GZ**, and **XZ** archives.
 * Compression of any file or directory into the **ZIP** format.
-* Compression of any **JAR** file to the **PACK** format, and any non-directory file to the **XZ** format.
+* Compression of any **JAR** file to the **PACK** format, and any non-directory file to the **GZ** or **XZ** formats.
 * Queueable operations if you have many extractions/compressions to perform.
 * Configurable [Thread Pool Executor][thread_pools] allowing you to set a maximum queue size and maximum number of threads to run at once. Incase of an emergency the Thread Pool can be shutdown at anytime.
 * Option to be warned if an extraction/compression would result in files being overriden.
@@ -40,6 +40,7 @@ Archive Type | Can be Extracted | Files which can be compressed to this format
 `RAR` | ✓ | ✗
 `JAR` | ✓ | ✗
 `PACK` | ✓ | `JAR` files only
+`GZ` | ✓ | **Any** non-directory file
 `XZ` | ✓ | **Any** non-directory file
 
 ### Notes on Working With Archives

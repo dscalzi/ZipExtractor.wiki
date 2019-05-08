@@ -90,11 +90,30 @@ Command | Description | Required Permission
 >
 > *You set the source file to the rar you wish to extract. You set the destination to a folder called MyWorld. The contents of the rar will be **extracted into** this folder.*
 
+> **Piped Extractions**
+>
+> You can extract multiple formats in one command by piping the operation. To pipe, add one of the following flags.
+>
+> * `--until <type>` - will extract until it reaches \<type\> or a format it cannot handle.
+> * `--all` - will extract until it reaches a format it cannot handle.
+>
+> Example
+> Source: `dir/Test.jar.pack.xz`
+>
+> Destination: `dir/output`
+>
+> * `/ze extract` will extract Test.jar.pack into dir/output.
+> * `/ze extract --until jar` will extract Test.jar into dir/output.
+> * `/ze extract --all` will extract Test.jar's contents into dir/output.
+>
+> Note: If the piped operation contains a format which cannot be scanned ahead of time, the destination directory must be empty. If it is not, the operation will be cancelled, even if --override is passed. An example of this is the ZIP format. We cannot scan for conflicts without first having the source file in the ZIP format. The scan involed checking each ZIP entry, which we do not have access to until the file is in ZIP format. This is the same for JAR and RAR.
+
 **/ZipExtractor Compress**
 
 - The source path must point to a file or directory.
 - The destination path must point to a supported archive type. The archived file will be created once the compression is complete. If the destination path does not point to a supported archive type, the operation will be cancelled.
 - If the configuration option `warn_on_conflics` is enabled, the plugin will check to see if the destination file already exists. If it does, the process will be halted. In order to view the currently set destination file, you can check **/ze dest [--absolute]**. To proceed with the compression anyway, run the command **/ze compress --override**. Note, in order to override you will need an additional permission, namely `zipextractor.admin.override.compress`.
+- Multiple compressions can be piped together in a single command. If your source points to `Test.jar` and your destination points to `Test.jar.pack.xz`, the command will first compress to pack and then to xz.
 
 > Example Usage:
 >
@@ -343,5 +362,5 @@ general_settings:
 *File tab completion on Bukkit*
 
 [thread_pools]: http://tutorials.jenkov.com/java-util-concurrent/threadpoolexecutor.html "Thread Pool Information"
-[bStats (Bukkit)]: https://bstats.org/plugin/bukkit/ZipExtractor "bStats page (Bukkit)"
+[bStats]: https://bstats.org/plugin/bukkit/ZipExtractor "bStats page (Bukkit)"
 [bStats (Sponge)]: https://bstats.org/plugin/sponge/ZipExtractor "bStats page (Sponge)"

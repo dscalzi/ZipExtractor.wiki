@@ -20,8 +20,8 @@ The source and destination file paths are saved inside of the config.yml. This m
 
 # Feature List
 
-* Extraction of **ZIP**, **RAR**, and **JAR**, **PACK**, **GZ**, and **XZ** archives.
-* Compression of any file or directory into the **ZIP** format.
+* Extraction of **ZIP**, **RAR**, and **JAR**, **PACK**, **TAR**, **GZ**, and **XZ** archives.
+* Compression of any file or directory into the **ZIP** or **TAR** formats.
 * Compression of any **JAR** file to the **PACK** format, and any non-directory file to the **GZ** or **XZ** formats.
 * Queueable operations if you have many extractions/compressions to perform.
 * Configurable [Thread Pool Executor][thread_pools] allowing you to set a maximum queue size and maximum number of threads to run at once. Incase of an emergency the Thread Pool can be shutdown at anytime.
@@ -39,6 +39,7 @@ The source and destination file paths are saved inside of the config.yml. This m
 Archive Type | Can be Extracted | Files which can be compressed to this format
 :-------- | :--------------- | :---------------------------
 `ZIP` | ✓ | **Any** file or directory
+`TAR` | ✓ | **Any** file or directory
 `RAR` | ✓ | ✗
 `JAR` | ✓ | ✗
 `PACK` | ✓ | `JAR` files only
@@ -365,5 +366,5 @@ general_settings:
 *File tab completion on Bukkit*
 
 [thread_pools]: http://tutorials.jenkov.com/java-util-concurrent/threadpoolexecutor.html "Thread Pool Information"
-[bStats]: https://bstats.org/plugin/bukkit/ZipExtractor "bStats page (Bukkit)"
-[bStats (Sponge)]: https://bstats.org/plugin/sponge/ZipExtractor "bStats page (Sponge)"
+[bStats]: https://bstats.org/plugin/bukkit/ZipExtractor/1117 "bStats page (Bukkit)"
+[bStats (Sponge)]: https://bstats.org/plugin/sponge/ZipExtractor/3629 "bStats page (Sponge)"
